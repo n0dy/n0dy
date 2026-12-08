@@ -150,8 +150,14 @@ def gql(query, variables):
     return json.load(urllib.request.urlopen(req))['data']['user']
 
 
+def rest(path):
+    req = urllib.request.Request('https://api.github.com' + path,
+                                 headers={'Authorization': 'bearer ' + os.environ['GITHUB_TOKEN']})
+    return json.load(urllib.request.urlopen(req))
+
+
 def github_stats(user):
-    u = gql('query($u:String!){user(login:$u){organizations{totalCount} contributionsCollection{contributionYears} '
+    u = gql('query($u:String!){user(login:$u){contributionsCollection{contributionYears} '
             'repositories(ownerAffiliations:OWNER,first:100){nodes{languages(first:10){edges{size node{name}}}}}}}', {'u': user})
     years = u['contributionsCollection']['contributionYears']
     total, best = 0, 0
@@ -169,13 +175,14 @@ def github_stats(user):
     top = TOP_LANGUAGE or (max(langs, key=langs.get) if langs else '-')
     return [('git-commit', f'{total:,}', 'CONTRIBUTIONS'),
             ('calendar', str(len(years)), 'YEARS ON GITHUB'),
-            ('users', str(u['organizations']['totalCount']), 'ORGANIZATIONS'),
+            ('users', str(len(rest(f'/users/{user}/orgs'))), 'ORGANIZATIONS'),
             ('code', top.upper(), 'TOP LANGUAGE'),
             ('trophy', str(best), 'BEST DAY')]
 
 
-# Set to e.g. 'TypeScript' to override; otherwise it is computed from your public repos.
-TOP_LANGUAGE = None
+# Your public repos are mostly old C# projects, so this is set by hand.
+# Set to None to compute it from your public repos instead.
+TOP_LANGUAGE = 'TypeScript'
 
 if os.environ.get('GITHUB_TOKEN'):
     stats = github_stats(USER)
