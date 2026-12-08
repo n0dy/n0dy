@@ -129,3 +129,55 @@ body = f'''
 <polygon points="790,104 806,104 798,114" fill="{RED}" opacity="0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="0.9s" begin="5s" repeatCount="indefinite"/></polygon>
 '''
 save('note.svg', svg(W, H, body, ''.join(t)))
+
+
+# ---------- contribution stats (live from GitHub, refreshed daily) ----------
+import json, urllib.request, datetime
+
+
+def gql(query, variables):
+    req = urllib.request.Request('https://api.github.com/graphql',
+                                 data=json.dumps({'query': query, 'variables': variables}).encode(),
+                                 headers={'Authorization': 'bearer ' + os.environ['GITHUB_TOKEN']})
+    return json.load(urllib.request.urlopen(req))['data']
+
+
+def contributions(user):
+    years = gql('query($u:String!){user(login:$u){contributionsCollection{contributionYears}}}',
+                {'u': user})['user']['contributionsCollection']['contributionYears']
+    total, days = 0, {}
+    for y in years:
+        cal = gql('query($u:String!,$f:DateTime!,$t:DateTime!){user(login:$u){contributionsCollection(from:$f,to:$t)'
+                  '{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}',
+                  {'u': user, 'f': f'{y}-01-01T00:00:00Z', 't': f'{y}-12-31T23:59:59Z'})['user']['contributionsCollection']['contributionCalendar']
+        total += cal['totalContributions']
+        for w in cal['weeks']:
+            for d in w['contributionDays']:
+                days[d['date']] = d['contributionCount']
+    day = datetime.date.today()
+    if not days.get(day.isoformat()):
+        day -= datetime.timedelta(days=1)
+    streak = 0
+    while days.get(day.isoformat()):
+        streak += 1
+        day -= datetime.timedelta(days=1)
+    return total, streak
+
+
+if os.environ.get('GITHUB_TOKEN'):
+    total, streak = contributions('n0dy')
+else:
+    total, streak = int(os.environ.get('TOTAL', 4976)), int(os.environ.get('STREAK', 2))
+
+t = []
+body = f'''<rect width="830" height="110" fill="{GREY}"/>
+<rect x="6" y="6" width="818" height="98" fill="{BG}"/>
+<rect x="414" y="24" width="2" height="62" fill="{LINE}"/>
+{icon('git-commit', 30, 31, 48)}
+{T(98, 56, f'{total:,}', 22, WHITE)}
+{T(98, 80, 'TOTAL CONTRIBUTIONS', 9, LIGHT)}
+{icon('fire', 444, 31, 48)}
+{T(512, 56, str(streak), 22, WHITE)}
+{T(512, 80, 'DAY STREAK', 9, LIGHT)}
+'''
+save('stats.svg', svg(830, 110, body, ''.join(t)))
