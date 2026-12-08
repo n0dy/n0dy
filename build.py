@@ -6,7 +6,13 @@ from fontTools.ttLib import TTFont
 
 FONT = 'node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2'
 ICONS = 'node_modules/pixelarticons/svg/'
-RED, BG, GREY, LIGHT, WHITE, LINE = '#c81414', '#121214', '#bdbdb8', '#a9a9a5', '#f2f2ee', '#3a3a3e'
+# Run twice: `python build.py` (dark) and `THEME=light python build.py` (light, files end in -light.svg).
+THEME = os.environ.get('THEME', 'dark')
+RED, ONRED, GREY = '#c81414', '#ffffff', '#bdbdb8'
+if THEME == 'light':
+    BG, LIGHT, WHITE, LINE, TRACK, SUFFIX = '#f4f4ef', '#6b6b66', '#1a1a1c', '#d6d6d1', '#d6d6d1', '-light'
+else:
+    BG, LIGHT, WHITE, LINE, TRACK, SUFFIX = '#121214', '#a9a9a5', '#f2f2ee', '#3a3a3e', '#2a2a2e', ''
 os.makedirs('assets', exist_ok=True)
 
 
@@ -29,11 +35,12 @@ def icon(name, x, y, size=24, color=RED):
 
 
 def svg(w, h, body, texts):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" shape-rendering="crispEdges">'
             f'{font_css(texts)}{body}</svg>')
 
 
 def save(name, s):
+    name = name.replace('.svg', SUFFIX + '.svg')
     open('assets/' + name, 'w').write(s)
     print(name, len(s))
 
@@ -53,8 +60,8 @@ body = f'''
 <rect x="38" y="32" width="172" height="124" fill="#2a2a2a"/>
 <rect x="46" y="40" width="156" height="108" fill="#0b0b0c"/>
 {T(58, 76, 'N0DY/OS', 14, RED)}
-{T(58, 100, 'LOADING...', 8, LIGHT)}
-<rect x="58" y="110" width="132" height="10" fill="none" stroke="{LIGHT}" stroke-width="2"/>
+{T(58, 100, 'LOADING...', 8, '#a9a9a5')}
+<rect x="58" y="110" width="132" height="10" fill="none" stroke="#a9a9a5" stroke-width="2"/>
 <rect x="61" y="113" width="0" height="4" fill="{RED}"><animate attributeName="width" values="0;126;126" keyTimes="0;.7;1" dur="3s" repeatCount="indefinite"/></rect>
 {T(58, 140, 'READY_', 8, RED)}
 {scan}
@@ -66,7 +73,7 @@ body = f'''
 {T(266, 128, 'AI &amp; CLOUD // SERBIA', 12, LIGHT)}
 <rect x="266" y="150" width="190" height="34" fill="{RED}"/>
 <rect x="266" y="180" width="190" height="4" fill="#7a0d0d"/>
-{T(282, 172, 'PRESS START', 12, WHITE)}
+{T(282, 172, 'PRESS START', 12, ONRED)}
 <rect x="470" y="160" width="12" height="14" fill="{RED}"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1s" repeatCount="indefinite"/></rect>
 '''
 save('header.svg', svg(830, 220, body, ''.join(t).replace('&amp;', '&')))
@@ -78,7 +85,7 @@ def card(x, title, rows):
     out = f'''<rect x="{x}" y="0" width="405" height="{h}" fill="{GREY}"/>
 <rect x="{x+6}" y="6" width="393" height="{h-12}" fill="{BG}"/>
 <rect x="{x+6}" y="6" width="393" height="34" fill="{RED}"/>
-{T(x+20, 29, title, 12, WHITE)}'''
+{T(x+20, 29, title, 12, ONRED)}'''
     return out, h
 
 status_rows = [('user', 'PLAYER', 'DINO BATA'), ('gamepad', 'CLASS', 'SOFTWARE ENG.'), ('zap', 'SPEC', 'AI &amp; CLOUD'),
@@ -96,8 +103,8 @@ for i, (k, on) in enumerate(set_rows):
     y = 56 + i * 34
     c2 += T(445, y + 15, k, 9, WHITE if on else LIGHT)
     bx = 735
-    c2 += f'<rect x="{bx}" y="{y}" width="56" height="20" fill="{RED if on else "#2a2a2e"}"/>'
-    c2 += f'<rect x="{bx + (34 if on else 4)}" y="{y+4}" width="18" height="12" fill="{WHITE if on else LIGHT}"/>'
+    c2 += f'<rect x="{bx}" y="{y}" width="56" height="20" fill="{RED if on else TRACK}"/>'
+    c2 += f'<rect x="{bx + (34 if on else 4)}" y="{y+4}" width="18" height="12" fill="{ONRED if on else LIGHT}"/>'
     c2 += T(bx - 40, y + 15, 'ON' if on else 'OFF', 8, RED if on else LIGHT)
 save('cards.svg', svg(830, h, c1 + c2, ''.join(t).replace('&amp;', '&')))
 
@@ -123,61 +130,99 @@ body = f'''
 <rect x="6" y="22" width="{W-12}" height="{H-28}" fill="{BG}"/>
 <rect x="20" y="0" width="92" height="30" fill="{RED}"/>
 <rect x="20" y="26" width="92" height="4" fill="#7a0d0d"/>
-{T(34, 21, 'DINO', 12, WHITE)}
+{T(34, 21, 'DINO', 12, ONRED)}
 <g clip-path="url(#c1)">{T(30, 66, l1, 10, WHITE)}</g>
 <g clip-path="url(#c2)">{T(30, 92, l2, 10, WHITE)}</g>
 <polygon points="790,104 806,104 798,114" fill="{RED}" opacity="0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="0.9s" begin="5s" repeatCount="indefinite"/></polygon>
 '''
 save('note.svg', svg(W, H, body, ''.join(t)))
 
+# ---------- github stats (live, refreshed daily) ----------
+import json, urllib.request
 
-# ---------- contribution stats (live from GitHub, refreshed daily) ----------
-import json, urllib.request, datetime
+USER = 'n0dy'
 
 
 def gql(query, variables):
     req = urllib.request.Request('https://api.github.com/graphql',
                                  data=json.dumps({'query': query, 'variables': variables}).encode(),
                                  headers={'Authorization': 'bearer ' + os.environ['GITHUB_TOKEN']})
-    return json.load(urllib.request.urlopen(req))['data']
+    return json.load(urllib.request.urlopen(req))['data']['user']
 
 
-def contributions(user):
-    years = gql('query($u:String!){user(login:$u){contributionsCollection{contributionYears}}}',
-                {'u': user})['user']['contributionsCollection']['contributionYears']
-    total, days = 0, {}
-    for y in years:
-        cal = gql('query($u:String!,$f:DateTime!,$t:DateTime!){user(login:$u){contributionsCollection(from:$f,to:$t)'
-                  '{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}',
-                  {'u': user, 'f': f'{y}-01-01T00:00:00Z', 't': f'{y}-12-31T23:59:59Z'})['user']['contributionsCollection']['contributionCalendar']
-        total += cal['totalContributions']
-        for w in cal['weeks']:
-            for d in w['contributionDays']:
-                days[d['date']] = d['contributionCount']
-    day = datetime.date.today()
-    if not days.get(day.isoformat()):
-        day -= datetime.timedelta(days=1)
-    streak = 0
-    while days.get(day.isoformat()):
-        streak += 1
-        day -= datetime.timedelta(days=1)
-    return total, streak
+def github_stats(user):
+    u = gql('query($u:String!){user(login:$u){repositories(ownerAffiliations:OWNER){totalCount} pullRequests{totalCount} '
+            'contributionsCollection{contributionYears contributionCalendar{totalContributions}}}}', {'u': user})
+    total = 0
+    for y in u['contributionsCollection']['contributionYears']:
+        c = gql('query($u:String!,$f:DateTime!,$t:DateTime!){user(login:$u){contributionsCollection(from:$f,to:$t)'
+                '{contributionCalendar{totalContributions}}}}',
+                {'u': user, 'f': f'{y}-01-01T00:00:00Z', 't': f'{y}-12-31T23:59:59Z'})
+        total += c['contributionsCollection']['contributionCalendar']['totalContributions']
+    return [('git-commit', total, 'CONTRIBUTIONS'),
+            ('calendar', u['contributionsCollection']['contributionCalendar']['totalContributions'], 'LAST YEAR'),
+            ('git-pull-request', u['pullRequests']['totalCount'], 'PULL REQUESTS'),
+            ('folder', u['repositories']['totalCount'], 'REPOS')]
 
 
 if os.environ.get('GITHUB_TOKEN'):
-    total, streak = contributions('n0dy')
-else:
-    total, streak = int(os.environ.get('TOTAL', 4976)), int(os.environ.get('STREAK', 2))
+    stats = github_stats(USER)
+else:  # local preview
+    stats = [('git-commit', 4976, 'CONTRIBUTIONS'), ('calendar', 2070, 'LAST YEAR'),
+             ('git-pull-request', 312, 'PULL REQUESTS'), ('folder', 22, 'REPOS')]
 
 t = []
-body = f'''<rect width="830" height="110" fill="{GREY}"/>
-<rect x="6" y="6" width="818" height="98" fill="{BG}"/>
-<rect x="414" y="24" width="2" height="62" fill="{LINE}"/>
-{icon('git-commit', 30, 31, 48)}
-{T(98, 56, f'{total:,}', 22, WHITE)}
-{T(98, 80, 'TOTAL CONTRIBUTIONS', 9, LIGHT)}
-{icon('fire', 444, 31, 48)}
-{T(512, 56, str(streak), 22, WHITE)}
-{T(512, 80, 'DAY STREAK', 9, LIGHT)}
+body = f'<rect width="830" height="100" fill="{GREY}"/><rect x="6" y="6" width="818" height="88" fill="{BG}"/>'
+for i, (ic, n, label) in enumerate(stats):
+    x = 6 + i * 204.5
+    if i:
+        body += f'<rect x="{x:.0f}" y="24" width="2" height="52" fill="{LINE}"/>'
+    body += icon(ic, x + 18, 34, 32) + T(x + 60, 52, f'{n:,}', 16, WHITE) + T(x + 60, 72, label, 7, LIGHT)
+save('stats.svg', svg(830, 100, body, ''.join(t)))
+
+# ---------- side quest: NS Reptiles runner ----------
+LIZARD = [
+    '..................XXXX...',
+    '.................XXXXXX..',
+    '................XXXX.XXXX',
+    'XX.........XXXXXXXXXXXXX.',
+    '.XXX....XXXXXXXXXXXXXX...',
+    '...XXXXXXXXXXXXXXXXXX....',
+    '.....XXXXXXXXXXXXX.......',
+]
+LEGS_A = ['......XX......XX.........', '.....XX........XX........']
+LEGS_B = ['.......XX....XX..........', '........XX....XX.........']
+PLANT = ['..X..', '.XX.X', 'X.XXX', '.XXX.', '..X..', '..X..', '.XXX.']
+
+
+def pixels(rows, color, px=4, dy=0):
+    return ''.join(f'<rect x="{c*px}" y="{(r+dy)*px}" width="{px}" height="{px}" fill="{color}"/>'
+                   for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == 'X')
+
+
+t = []
+GROUND = 156
+D = 3  # seconds per loop
+body = f'''<defs><clipPath id="in"><rect x="6" y="6" width="818" height="172"/></clipPath></defs>
+<rect width="830" height="184" fill="{GREY}"/>
+<rect x="6" y="6" width="818" height="172" fill="{BG}"/>
+<g clip-path="url(#in)">
+{T(26, 40, 'NS REPTILES', 16, RED)}
+{T(26, 60, 'BREEDING REPTILES + CUSTOM TERRARIUMS', 8, LIGHT)}
+{T(700, 40, 'HI 02011', 10, LIGHT)}
+<rect x="6" y="{GROUND}" width="818" height="2" fill="{LIGHT}"/>
+<g fill="{LINE}">{''.join(f'<rect x="{x}" y="{GROUND+8}" width="{6 + x % 3 * 4}" height="2"/>' for x in range(0, 1700, 46))}
+<animateTransform attributeName="transform" type="translate" from="0 0" to="-874 0" dur="{D}s" repeatCount="indefinite"/></g>
+<g transform="translate(830 {GROUND - 28})">{pixels(PLANT, '#7a8a5a')}
+<animateTransform attributeName="transform" type="translate" values="830 {GROUND-28};-40 {GROUND-28}" dur="{D}s" repeatCount="indefinite"/></g>
+<g>
+<animateTransform attributeName="transform" type="translate" values="80 {GROUND-36};80 {GROUND-36};80 {GROUND-80};80 {GROUND-36};80 {GROUND-36}"
+ keyTimes="0;.72;.8;.88;1" dur="{D}s" repeatCount="indefinite"/>
+{pixels(LIZARD, WHITE)}
+<rect x="80" y="8" width="4" height="4" fill="{RED}"/>
+<g>{pixels(LEGS_A, WHITE, dy=7)}<animate attributeName="opacity" values="1;0" calcMode="discrete" dur=".24s" repeatCount="indefinite"/></g>
+<g opacity="0">{pixels(LEGS_B, WHITE, dy=7)}<animate attributeName="opacity" values="0;1" calcMode="discrete" dur=".24s" repeatCount="indefinite"/></g>
+</g>
+</g>
 '''
-save('stats.svg', svg(830, 110, body, ''.join(t)))
+save('sidequest.svg', svg(830, 184, body, ''.join(t)))
