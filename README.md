@@ -1,14 +1,32 @@
-<img src="assets/header.svg" width="830" alt="Dino Bata - Software Engineer, AI and Cloud" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg" />
+  <img src="assets/header.svg" width="830" alt="Dino Bata - Software Engineer, AI and Cloud" />
+</picture>
 
-<img src="assets/note.svg" width="830" alt="Coding since 2011. Started with CS 1.6 mods and SA-MP servers, now building web apps, mobile apps and AI pipelines on AWS." />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/note-light.svg" />
+  <img src="assets/note.svg" width="830" alt="Coding since 2011. Started with CS 1.6 mods and SA-MP servers, now building web apps, mobile apps and AI pipelines on AWS." />
+</picture>
 
-<img src="assets/h-stats.svg" width="830" alt="Stats" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/h-stats-light.svg" />
+  <img src="assets/h-stats.svg" width="830" alt="Stats" />
+</picture>
 
-<img src="assets/cards.svg" width="830" alt="Status and settings" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards-light.svg" />
+  <img src="assets/cards.svg" width="830" alt="Status and settings" />
+</picture>
 
-<img src="assets/stats.svg" width="830" alt="GitHub contributions and current streak" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg" />
+  <img src="assets/stats.svg" width="830" alt="GitHub stats" />
+</picture>
 
-<img src="assets/h-inventory.svg" width="830" alt="Inventory" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/h-inventory-light.svg" />
+  <img src="assets/h-inventory.svg" width="830" alt="Inventory" />
+</picture>
 
 ![AWS](https://img.shields.io/badge/AWS_CDK-c81414?style=for-the-badge&logo=amazonwebservices&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-1a1a1a?style=for-the-badge&logo=python&logoColor=white)
@@ -19,11 +37,22 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-1a1a1a?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-1a1a1a?style=for-the-badge&logo=nodedotjs&logoColor=white)
 
-<img src="assets/h-sidequest.svg" width="830" alt="Side quest" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/h-sidequest-light.svg" />
+  <img src="assets/h-sidequest.svg" width="830" alt="Side quest" />
+</picture>
 
-Breeding reptiles and building custom terrariums at **[NS Reptiles](https://www.nsreptiles.net)**.
+<a href="https://www.nsreptiles.net">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/sidequest-light.svg" />
+  <img src="assets/sidequest.svg" width="830" alt="NS Reptiles - breeding reptiles and custom terrariums" />
+</picture>
+</a>
 
-<img src="assets/h-continue.svg" width="830" alt="Continue?" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/h-continue-light.svg" />
+  <img src="assets/h-continue.svg" width="830" alt="Continue?" />
+</picture>
 
 [![Portfolio](https://img.shields.io/badge/PRESS_START-n0dy.vebino.rs-c81414?style=for-the-badge)](https://n0dy.vebino.rs)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-1a1a1a?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/dino-bata-12117a114)
