@@ -175,7 +175,7 @@ def github_stats(user):
     top = TOP_LANGUAGE or (max(langs, key=langs.get) if langs else '-')
     return [('git-commit', f'{total:,}', 'CONTRIBUTIONS'),
             ('calendar', str(len(years)), 'YEARS ON GITHUB'),
-            ('users', str(len(rest(f'/users/{user}/orgs'))), 'ORGANIZATIONS'),
+            ('users', str(ORGANIZATIONS or len(rest(f'/users/{user}/orgs'))), 'ORGANIZATIONS'),
             ('code', top.upper(), 'TOP LANGUAGE'),
             ('trophy', str(best), 'BEST DAY')]
 
@@ -183,6 +183,9 @@ def github_stats(user):
 # Your public repos are mostly old C# projects, so this is set by hand.
 # Set to None to compute it from your public repos instead.
 TOP_LANGUAGE = 'TypeScript'
+
+# Your org memberships are private, so GitHub reports 0. Set to None to count public ones.
+ORGANIZATIONS = 7
 
 if os.environ.get('GITHUB_TOKEN'):
     stats = github_stats(USER)
