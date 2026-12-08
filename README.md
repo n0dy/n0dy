@@ -1,35 +1,51 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=190&color=0:a8edea,100:fed6e3&text=hi,%20i'm%20dino%20%E2%9C%A8&fontColor=3d3d3d&fontSize=44&fontAlignY=38&animation=fadeIn" width="100%" />
+![Typing SVG](https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=16&duration=2800&pause=900&color=C81414&center=true&vCenter=true&width=640&height=50&lines=N0DY%2FOS+booting...;PRESS+START;Hi%2C+I'm+Dino+Bata)
 
-<img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=500&size=20&duration=3000&pause=900&color=E88AAE&center=true&vCenter=true&width=520&lines=software+engineer+%C2%B7+ai+%26+cloud;i+turn+ideas+into+apps+%E2%9C%A8;reptile+parent+%F0%9F%90%8A;fueled+by+coffee+%E2%98%95" />
+$\color{#c81414}{\textsf{Software Engineer · AI and Cloud · Serbia}}$
 
 </div>
 
-### 🌸 a little about me
+> [!NOTE]
+> Coding since 2011. Started with CS 1.6 mods and SA-MP servers, now building web apps, mobile apps and AI pipelines on AWS.
 
-- 💻 i build web apps, mobile apps and little ai helpers
-- ☁️ happiest when everything runs smoothly in the cloud
-- 🦎 reptile parent at [NS Reptiles](https://www.nsreptiles.net)
-- 🐶 my dog is my favorite rubber duck
-- ☕ powered by coffee and curiosity
-- 🌱 coding since 2011 and still loving it
+### <img src="https://api.iconify.design/pixelarticons/user.svg?color=%23c81414" width="22" /> $\color{#c81414}{\textsf{PLAYER}}$
 
-### 🧸 tools i love
+| | STAT | VALUE |
+|:-:|---|---|
+| <img src="https://api.iconify.design/pixelarticons/gamepad.svg?color=%23c81414" width="22" /> | **Class** | Software Engineer |
+| <img src="https://api.iconify.design/pixelarticons/zap.svg?color=%23c81414" width="22" /> | **Specialty** | AI and Cloud |
+| <img src="https://api.iconify.design/pixelarticons/map-pin.svg?color=%23c81414" width="22" /> | **Region** | Serbia |
+| <img src="https://api.iconify.design/pixelarticons/trophy.svg?color=%23c81414" width="22" /> | **Playing since** | 2011 |
+| <img src="https://api.iconify.design/pixelarticons/coffee.svg?color=%23c81414" width="22" /> | **Fuel** | Coffee |
 
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=aws,py,ts,react,nextjs,vue,nodejs,postgres&theme=light" />
-</p>
+### <img src="https://api.iconify.design/pixelarticons/sliders.svg?color=%23c81414" width="22" /> $\color{#c81414}{\textsf{SETTINGS}}$
 
-### 💌 let's be friends
+```diff
++ [ON]  Web apps
++ [ON]  Mobile apps (iOS / Android)
++ [ON]  AI pipelines
++ [ON]  AWS cloud infrastructure
+- [OFF] Boring websites
+```
 
-[![Portfolio](https://img.shields.io/badge/portfolio-n0dy.vebino.rs-fed6e3?style=flat-square&labelColor=a8edea)](https://n0dy.vebino.rs)
-[![LinkedIn](https://img.shields.io/badge/linkedin-say%20hi-fed6e3?style=flat-square&logo=linkedin&labelColor=a8edea&logoColor=3d3d3d)](https://linkedin.com/in/dino-bata-12117a114)
+![AWS](https://img.shields.io/badge/AWS_CDK-c81414?style=for-the-badge&logo=amazonwebservices&logoColor=white)
+![Python](https://img.shields.io/badge/Python-1a1a1a?style=for-the-badge&logo=python&logoColor=white)
+![React](https://img.shields.io/badge/React-1a1a1a?style=for-the-badge&logo=react&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-1a1a1a?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![Expo](https://img.shields.io/badge/Expo-1a1a1a?style=for-the-badge&logo=expo&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-1a1a1a?style=for-the-badge&logo=postgresql&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-1a1a1a?style=for-the-badge&logo=nodedotjs&logoColor=white)
+
+### <img src="https://api.iconify.design/pixelarticons/flag.svg?color=%23c81414" width="22" /> $\color{#c81414}{\textsf{SIDE QUEST}}$
+
+Breeding reptiles and building custom terrariums at **[NS Reptiles](https://www.nsreptiles.net)**.
 
 <div align="center">
 
-<sub>thanks for stopping by ♡</sub>
+![Streak](https://streak-stats.demolab.com?user=n0dy&theme=dark&ring=C81414&fire=C81414&currStreakLabel=C81414&background=121214)
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=110&color=0:fed6e3,100:a8edea&section=footer" width="100%" />
+[![Portfolio](https://img.shields.io/badge/PRESS_START-n0dy.vebino.rs-c81414?style=for-the-badge)](https://n0dy.vebino.rs)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-1a1a1a?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/dino-bata-12117a114)
 
 </div>
