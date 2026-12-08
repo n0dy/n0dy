@@ -24,7 +24,7 @@ jobs:
           python-version: '3.12'
       - run: npm i --no-save pixelarticons@2.4.2 @fontsource/press-start-2p
       - run: pip install fonttools brotli
-      - run: python build.py
+      - run: python build.py && THEME=light python build.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: |
