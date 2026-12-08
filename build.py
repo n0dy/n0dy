@@ -151,33 +151,46 @@ def gql(query, variables):
 
 
 def github_stats(user):
-    u = gql('query($u:String!){user(login:$u){repositories(ownerAffiliations:OWNER){totalCount} pullRequests{totalCount} '
-            'contributionsCollection{contributionYears contributionCalendar{totalContributions}}}}', {'u': user})
-    total = 0
-    for y in u['contributionsCollection']['contributionYears']:
+    u = gql('query($u:String!){user(login:$u){organizations{totalCount} contributionsCollection{contributionYears} '
+            'repositories(ownerAffiliations:OWNER,first:100){nodes{languages(first:10){edges{size node{name}}}}}}}', {'u': user})
+    years = u['contributionsCollection']['contributionYears']
+    total, best = 0, 0
+    for y in years:
         c = gql('query($u:String!,$f:DateTime!,$t:DateTime!){user(login:$u){contributionsCollection(from:$f,to:$t)'
-                '{contributionCalendar{totalContributions}}}}',
+                '{contributionCalendar{totalContributions weeks{contributionDays{contributionCount}}}}}}',
                 {'u': user, 'f': f'{y}-01-01T00:00:00Z', 't': f'{y}-12-31T23:59:59Z'})
-        total += c['contributionsCollection']['contributionCalendar']['totalContributions']
-    return [('git-commit', total, 'CONTRIBUTIONS'),
-            ('calendar', u['contributionsCollection']['contributionCalendar']['totalContributions'], 'LAST YEAR'),
-            ('git-pull-request', u['pullRequests']['totalCount'], 'PULL REQUESTS'),
-            ('folder', u['repositories']['totalCount'], 'REPOS')]
+        cal = c['contributionsCollection']['contributionCalendar']
+        total += cal['totalContributions']
+        best = max([best] + [d['contributionCount'] for w in cal['weeks'] for d in w['contributionDays']])
+    langs = {}
+    for repo in u['repositories']['nodes']:
+        for e in repo['languages']['edges']:
+            langs[e['node']['name']] = langs.get(e['node']['name'], 0) + e['size']
+    top = TOP_LANGUAGE or (max(langs, key=langs.get) if langs else '-')
+    return [('git-commit', f'{total:,}', 'CONTRIBUTIONS'),
+            ('calendar', str(len(years)), 'YEARS ON GITHUB'),
+            ('users', str(u['organizations']['totalCount']), 'ORGANIZATIONS'),
+            ('code', top.upper(), 'TOP LANGUAGE'),
+            ('trophy', str(best), 'BEST DAY')]
 
+
+# Set to e.g. 'TypeScript' to override; otherwise it is computed from your public repos.
+TOP_LANGUAGE = None
 
 if os.environ.get('GITHUB_TOKEN'):
     stats = github_stats(USER)
 else:  # local preview
-    stats = [('git-commit', 4976, 'CONTRIBUTIONS'), ('calendar', 2070, 'LAST YEAR'),
-             ('git-pull-request', 312, 'PULL REQUESTS'), ('folder', 22, 'REPOS')]
+    stats = [('git-commit', '4,987', 'CONTRIBUTIONS'), ('calendar', '9', 'YEARS ON GITHUB'),
+             ('users', '7', 'ORGANIZATIONS'), ('code', 'TYPESCRIPT', 'TOP LANGUAGE'), ('trophy', '48', 'BEST DAY')]
 
 t = []
 body = f'<rect width="830" height="100" fill="{GREY}"/><rect x="6" y="6" width="818" height="88" fill="{BG}"/>'
-for i, (ic, n, label) in enumerate(stats):
-    x = 6 + i * 204.5
+cw = 818 / len(stats)
+for i, (ic, v, label) in enumerate(stats):
+    x = 6 + i * cw
     if i:
         body += f'<rect x="{x:.0f}" y="24" width="2" height="52" fill="{LINE}"/>'
-    body += icon(ic, x + 18, 34, 32) + T(x + 60, 52, f'{n:,}', 16, WHITE) + T(x + 60, 72, label, 7, LIGHT)
+    body += icon(ic, x + 12, 40, 20) + T(x + 40, 52, v, 12, WHITE) + T(x + 40, 70, label, 7, LIGHT)
 save('stats.svg', svg(830, 100, body, ''.join(t)))
 
 # ---------- side quest: NS Reptiles runner ----------
