@@ -6,7 +6,7 @@
 
 <img src="assets/cards.svg" width="830" alt="Status and settings" />
 
-<img src="https://streak-stats.demolab.com?user=n0dy&theme=dark&ring=C81414&fire=C81414&currStreakLabel=C81414&background=121214&border=BDBDB8" alt="GitHub streak" />
+<img src="assets/stats.svg" width="830" alt="GitHub contributions and current streak" />
 
 <img src="assets/h-inventory.svg" width="830" alt="Inventory" />
 
